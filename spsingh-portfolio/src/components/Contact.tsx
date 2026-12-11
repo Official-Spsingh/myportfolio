@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send } from 'lucide-react';
+import { Mail, Phone, Send, Copy, Check } from 'lucide-react';
 import axios from 'axios';
 import confetti from 'canvas-confetti';
 import { SOCIAL_LINKS, CONTACT_INFO } from '../constants';
@@ -12,6 +12,13 @@ const Contact: React.FC = () => {
     const [msg, setmessage] = useState('');
     const [loading, setloading] = useState(false);
     const [sent, setSent] = useState(false);
+    const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+
+    const handleCopy = (value: string, field: 'email' | 'phone') => {
+        navigator.clipboard?.writeText(value);
+        setCopiedField(field);
+        setTimeout(() => setCopiedField(null), 1800);
+    };
 
     const sendMessage = (e: React.FormEvent) => {
         e.preventDefault();
@@ -30,10 +37,10 @@ const Contact: React.FC = () => {
                     setloading(false);
                     setSent(true);
                     confetti({
-                        particleCount: 150,
+                        particleCount: 120,
                         spread: 70,
                         origin: { y: 0.6 },
-                        colors: ['#D97767', '#B5935B', '#ffffff']
+                        colors: ['#F4F1EA', '#93B4D4', '#71717A']
                     });
                     setTimeout(() => {
                         setSent(false);
@@ -54,81 +61,133 @@ const Contact: React.FC = () => {
     };
 
     return (
-        <section id="contact" className="py-20 md:py-32 px-4 sm:px-6 relative overflow-hidden">
+        <section id="contact" className="py-20 md:py-28 px-6 relative bg-[#14171D]">
             <div className="container mx-auto max-w-6xl">
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="relative overflow-hidden bg-[#D97767] rounded-3xl sm:rounded-[3.5rem] p-1 shadow-2xl shadow-[#D97767]/20 group"
+                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                    className="grid lg:grid-cols-12 gap-14 lg:gap-20 items-start"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#D97767] to-[#B5935B] group-hover:rotate-180 transition-all duration-1000"></div>
+                    {/* Left Column */}
+                    <div className="lg:col-span-5">
+                        <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#93B4D4] mb-2">Contact</p>
+                        <h2 className="text-4xl sm:text-5xl font-bold mb-5 leading-tight tracking-tight text-[#F4F1EA]">
+                            Let&apos;s <span className="text-[#93B4D4]">Connect.</span>
+                        </h2>
+                        <p className="text-zinc-400 text-base md:text-lg mb-10 leading-relaxed">
+                            Discussing product engineering, high-performance web systems, or leadership opportunities? Drop a message.
+                        </p>
 
-                    <div className="bg-[#0A0A0A] rounded-[1.4rem] sm:rounded-[3.4rem] p-6 sm:p-12 md:p-16 lg:p-20 relative z-10 overflow-hidden">
-                        <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#D97767]/5 rounded-full blur-3xl"></div>
-
-                        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-                            <div className="z-10 text-center lg:text-left">
-                                <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-none">Let's <br /><span className="text-[#B5935B]">Connect.</span></h2>
-                                <p className="text-zinc-400 text-lg md:text-xl mb-10 leading-relaxed font-medium max-w-lg mx-auto lg:mx-0">
-                                    Discussing product engineering, high-performance web systems, or leadership opportunities? Drop a message.
-                                </p>
-
-                                <div className="space-y-6 md:space-y-8 max-w-md mx-auto lg:mx-0">
-                                    <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-3 sm:space-y-0 sm:space-x-5 text-center sm:text-left">
-                                        <div className="p-3 md:p-4 bg-[#1a1a1a] rounded-2xl text-[#D97767] border border-[#3d3d3d]">
-                                            <Mail size={24} className="md:w-[26px] md:h-[26px]" />
-                                        </div>
-                                        <div>
-                                            <div className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-black mb-1">Email Me</div>
-                                            <a href={`mailto:${CONTACT_INFO.email}`} className="text-base sm:text-lg md:text-xl font-bold hover:text-[#D97767] transition-colors break-all">{CONTACT_INFO.email}</a>
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-3 sm:space-y-0 sm:space-x-5 text-center sm:text-left">
-                                        <div className="p-3 md:p-4 bg-[#1a1a1a] rounded-2xl text-[#B5935B] border border-[#3d3d3d]">
-                                            <Phone size={24} className="md:w-[26px] md:h-[26px]" />
-                                        </div>
-                                        <div>
-                                            <div className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-black mb-1">Call Me</div>
-                                            <a href={`tel:${CONTACT_INFO.phone}`} className="text-base sm:text-lg md:text-xl font-bold hover:text-[#D97767] transition-colors">{CONTACT_INFO.phone}</a>
-                                        </div>
-                                    </div>
+                        <div className="border-t border-white/10 mb-10">
+                            <div className="flex items-center justify-between gap-3 py-4 border-b border-white/10">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                    <Mail size={16} className="text-[#93B4D4] shrink-0" />
+                                    <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm sm:text-base font-medium text-zinc-200 hover:text-[#F4F1EA] transition-colors truncate">
+                                        {CONTACT_INFO.email}
+                                    </a>
                                 </div>
-
-                                <div className="mt-12 md:mt-16 text-center lg:text-left">
-                                    <div className="text-[10px] uppercase tracking-[0.3em] text-zinc-500 font-black mb-6">Social Footprint</div>
-                                    <div className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4 sm:scale-110 sm:origin-left">
-                                        <SocialIcon href={SOCIAL_LINKS.linkedin} label="LinkedIn"><LinkedInIcon /></SocialIcon>
-                                        <SocialIcon href={SOCIAL_LINKS.github} label="GitHub"><GithubIcon /></SocialIcon>
-                                        <SocialIcon href={SOCIAL_LINKS.youtube} label="YouTube"><YoutubeIcon /></SocialIcon>
-                                        <SocialIcon href={SOCIAL_LINKS.instagram} label="Instagram"><InstagramIcon /></SocialIcon>
-                                    </div>
-                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => handleCopy(CONTACT_INFO.email, 'email')}
+                                    aria-label="Copy email"
+                                    className="p-2 rounded-md text-zinc-400 hover:text-[#F4F1EA] hover:bg-white/[0.06] transition-colors shrink-0"
+                                >
+                                    {copiedField === 'email' ? <Check size={14} className="text-[#93B4D4]" /> : <Copy size={14} />}
+                                </button>
                             </div>
 
-                            <div className="relative z-10 w-full max-w-xl mx-auto">
-                                <form className="space-y-6 sm:space-y-8 bg-[#1a1a1a]/50 p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-[2.5rem] border border-[#D97767]/30 backdrop-blur-sm shadow-xl" onSubmit={sendMessage}>
-                                    <div className="space-y-5 sm:space-y-6">
-                                        <div className="relative group/input">
-                                            <label htmlFor="fullname" className="block text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2 sm:mb-3 ml-1 group-focus-within/input:text-[#D97767] transition-colors">Full Name</label>
-                                            <input id="fullname" value={name} onChange={(e: any) => setname(e.target.value)} type="text" className="w-full bg-[#0A0A0A] border border-[#D97767]/20 rounded-xl sm:rounded-2xl py-3 sm:py-4 px-5 sm:px-6 text-[#F5E8D8] text-sm sm:text-base focus:outline-none focus:border-[#D97767] transition-all font-semibold" placeholder="John Doe" required />
-                                        </div>
-                                        <div className="relative group/input">
-                                            <label htmlFor="email" className="block text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2 sm:mb-3 ml-1 group-focus-within/input:text-[#D97767] transition-colors">E-mail</label>
-                                            <input id="email" value={email} onChange={(e: any) => setemail(e.target.value)} type="email" className="w-full bg-[#0A0A0A] border border-[#D97767]/20 rounded-xl sm:rounded-2xl py-3 sm:py-4 px-5 sm:px-6 text-[#F5E8D8] text-sm sm:text-base focus:outline-none focus:border-[#D97767] transition-all font-semibold" placeholder="johndoe@mail.com" required />
-                                        </div>
-                                        <div className="relative group/input">
-                                            <label htmlFor="message" className="block text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2 sm:mb-3 ml-1 group-focus-within/input:text-[#D97767] transition-colors">Message</label>
-                                            <textarea id="message" value={msg} onChange={(e: any) => setmessage(e.target.value)} className="w-full bg-[#0A0A0A] border border-[#D97767]/20 rounded-xl sm:rounded-2xl py-3 sm:py-4 px-5 sm:px-6 text-[#F5E8D8] text-sm sm:text-base focus:outline-none focus:border-[#D97767] transition-all font-semibold min-h-[120px] sm:min-h-[160px] resize-none" placeholder="Let's build something epic..." required></textarea>
-                                        </div>
-                                    </div>
-                                    <button disabled={loading || sent} type="submit" className="w-full py-4 sm:py-5 bg-[#D97767] hover:bg-[#BC5D4E] text-white font-black rounded-xl sm:rounded-2xl flex items-center justify-center space-x-3 transition-all active:scale-[0.98] shadow-lg shadow-[#D97767]/10 uppercase tracking-[0.2em] text-xs sm:text-sm">
-                                        <span>{loading ? 'Sending...' : sent ? 'Sent!' : 'Send Transmission'}</span>
-                                        <Send size={18} className="transform rotate-12" />
-                                    </button>
-                                </form>
+                            <div className="flex items-center justify-between gap-3 py-4 border-b border-white/10">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                    <Phone size={16} className="text-[#93B4D4] shrink-0" />
+                                    <a href={`tel:${CONTACT_INFO.phone}`} className="text-sm sm:text-base font-medium text-zinc-200 hover:text-[#F4F1EA] transition-colors">
+                                        {CONTACT_INFO.phone}
+                                    </a>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => handleCopy(CONTACT_INFO.phone, 'phone')}
+                                    aria-label="Copy phone"
+                                    className="p-2 rounded-md text-zinc-400 hover:text-[#F4F1EA] hover:bg-white/[0.06] transition-colors shrink-0"
+                                >
+                                    {copiedField === 'phone' ? <Check size={14} className="text-[#93B4D4]" /> : <Copy size={14} />}
+                                </button>
                             </div>
                         </div>
+
+                        <div className="flex flex-wrap gap-3">
+                            <SocialIcon href={SOCIAL_LINKS.linkedin} label="LinkedIn"><LinkedInIcon /></SocialIcon>
+                            <SocialIcon href={SOCIAL_LINKS.github} label="GitHub"><GithubIcon /></SocialIcon>
+                            <SocialIcon href={SOCIAL_LINKS.youtube} label="YouTube"><YoutubeIcon /></SocialIcon>
+                            <SocialIcon href={SOCIAL_LINKS.instagram} label="Instagram"><InstagramIcon /></SocialIcon>
+                        </div>
+                    </div>
+
+                    {/* Right Form */}
+                    <div className="lg:col-span-7 w-full">
+                        <form className="space-y-6 bg-[#171A21] border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl shadow-black/20" onSubmit={sendMessage}>
+                            <div className="pb-4 border-b border-white/[0.08]">
+                                <h3 className="text-lg font-semibold text-[#F4F1EA]">Send a Message</h3>
+                                <p className="text-xs text-zinc-400 mt-1">I usually respond within 24 hours.</p>
+                            </div>
+
+                            <div className="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label htmlFor="fullname" className="block text-xs font-medium text-zinc-300 mb-2">
+                                        Full Name
+                                    </label>
+                                    <input
+                                        id="fullname"
+                                        value={name}
+                                        onChange={(e) => setname(e.target.value)}
+                                        type="text"
+                                        className="w-full bg-[#111317] border border-white/10 rounded-lg px-4 py-3 text-[#F4F1EA] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-[#93B4D4] focus:ring-1 focus:ring-[#93B4D4]/30 transition-all"
+                                        placeholder="John Doe"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor="email" className="block text-xs font-medium text-zinc-300 mb-2">
+                                        E-mail
+                                    </label>
+                                    <input
+                                        id="email"
+                                        value={email}
+                                        onChange={(e) => setemail(e.target.value)}
+                                        type="email"
+                                        className="w-full bg-[#111317] border border-white/10 rounded-lg px-4 py-3 text-[#F4F1EA] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-[#93B4D4] focus:ring-1 focus:ring-[#93B4D4]/30 transition-all"
+                                        placeholder="johndoe@mail.com"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label htmlFor="message" className="block text-xs font-medium text-zinc-300 mb-2">
+                                    Message
+                                </label>
+                                <textarea
+                                    id="message"
+                                    value={msg}
+                                    onChange={(e) => setmessage(e.target.value)}
+                                    className="w-full bg-[#111317] border border-white/10 rounded-lg px-4 py-3 text-[#F4F1EA] text-sm placeholder:text-zinc-500 focus:outline-none focus:border-[#93B4D4] focus:ring-1 focus:ring-[#93B4D4]/30 transition-all min-h-[140px] resize-none"
+                                    placeholder="Let's build something great..."
+                                    required
+                                />
+                            </div>
+
+                            <div className="pt-1">
+                                <button
+                                    disabled={loading || sent}
+                                    type="submit"
+                                    className="w-full py-3.5 bg-[#93B4D4] hover:bg-[#A6C4E0] disabled:opacity-60 text-[#111317] font-semibold rounded-lg inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.99] text-sm"
+                                >
+                                    <span>{loading ? 'Sending...' : sent ? 'Message Sent!' : 'Send Message'}</span>
+                                    <Send size={15} />
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </motion.div>
             </div>

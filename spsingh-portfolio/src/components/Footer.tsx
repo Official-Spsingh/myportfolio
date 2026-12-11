@@ -1,7 +1,4 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
-import { SOCIAL_LINKS } from '../constants';
-import { SocialIcon, LinkedInIcon, GithubIcon, YoutubeIcon, InstagramIcon } from './Shared';
 
 const Footer: React.FC = () => {
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -18,22 +15,25 @@ const Footer: React.FC = () => {
     };
 
     return (
-        <footer className="py-8 md:py-10 px-6 relative border-t border-[#3d3d3d]">
-            <div className="container mx-auto">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-                    <div className="flex flex-col items-center md:items-start gap-4">
-                        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="text-2xl md:text-3xl font-black tracking-tighter hover:text-[#D97767] transition-colors">
-                            <span className="text-[#D97767]">sp</span>singh<span className="text-[#B5935B]">.</span>
+        <footer className="py-10 px-6 relative border-t border-white/[0.08] bg-[#111317]">
+            <div className="container mx-auto max-w-6xl">
+                <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div className="flex flex-col items-center md:items-start gap-1.5">
+                        <a
+                            href="#home"
+                            onClick={(e) => handleNavClick(e, '#home')}
+                            className="text-xl font-bold tracking-tight text-[#F4F1EA] hover:opacity-80 transition-opacity"
+                        >
+                            spsingh<span className="text-[#93B4D4]">.</span>
                         </a>
-                        <p className="text-zinc-500 text-[10px] md:text-sm font-bold max-w-xs text-center md:text-left uppercase tracking-widest">Architecting High Performance Systems.</p>
+                        <p className="text-zinc-500 text-xs">
+                            Technical Lead &amp; Full Stack Engineer · Bhopal, India
+                        </p>
                     </div>
 
-                    <div className="flex flex-col items-center md:items-end gap-2 text-center md:text-right">
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-zinc-500">&copy; {new Date().getFullYear()} SPSINGH</div>
-                        <div className="flex items-center space-x-2 text-zinc-400 text-xs md:text-sm font-bold">
-                            <span>Handcrafted with</span>
-                            <Heart size={16} className="text-[#D97767] fill-[#D97767] animate-pulse" />
-                            <span>by Shubham</span>
+                    <div className="flex flex-col items-center md:items-end gap-1 text-center md:text-right">
+                        <div className="text-xs text-zinc-500">
+                            &copy; {new Date().getFullYear()} Shubham Pratap Singh
                         </div>
                     </div>
                 </div>

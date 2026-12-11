@@ -6,7 +6,7 @@ export const SocialIcon = ({ href, children, label }: { href: string; children: 
         target="_blank"
         rel="noopener noreferrer"
         aria-label={label}
-        className="p-3 bg-[#2a2a2a] border border-[#3d3d3d] rounded-xl text-zinc-400 hover:text-[#D97767] hover:border-[#D97767]/50 hover:bg-[#333] transition-all active:scale-95 flex items-center justify-center group"
+        className="p-2.5 bg-[#171A21] border border-white/10 rounded-lg text-zinc-400 hover:text-[#F4F1EA] hover:border-white/25 hover:bg-white/[0.06] transition-all active:scale-95 flex items-center justify-center group"
     >
         <span className="w-6 h-6 flex items-center justify-center">
             {children}

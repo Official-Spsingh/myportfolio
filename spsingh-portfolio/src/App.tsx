@@ -15,15 +15,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Routes, Route } from 'react-router-dom';
 
 const SectionWrapper = ({ children, id }: { children: React.ReactNode; id: string }) => (
-  <motion.section
+  <motion.div
     id={id}
-    initial={{ opacity: 0, y: 30 }}
+    initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+    viewport={{ once: true, margin: "-80px" }}
+    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
   >
     {children}
-  </motion.section>
+  </motion.div>
 );
 
 const MainPortfolio = ({
@@ -66,7 +66,7 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F5E8D8] selection:bg-[#D97767]/30">
+    <div className="min-h-screen bg-[#111317] text-[#F3F4F6] selection:bg-[#93B4D4]/25 selection:text-white">
       <CustomCursor />
       <ScrollProgress />
 
@@ -81,7 +81,7 @@ const App: React.FC = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      <AIChat />
+      <AIChat isHidden={isMenuOpen} />
     </div >
   );
 };

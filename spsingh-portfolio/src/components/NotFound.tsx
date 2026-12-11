@@ -37,7 +37,7 @@ const NotFound: React.FC = () => {
     };
 
     return (
-        <div className="fixed inset-0 bg-[#0A0A0A] flex items-center justify-center z-[1000] p-6 font-mono">
+        <div className="fixed inset-0 bg-[#111317] flex items-center justify-center z-[1000] p-6 font-mono">
             <AnimatePresence>
                 {isRebooting && (
                     <motion.div
@@ -46,13 +46,13 @@ const NotFound: React.FC = () => {
                         exit={{ opacity: 0 }}
                         className="fixed inset-0 bg-white z-[1001] flex items-center justify-center"
                     >
-                        <h2 className="text-[#0A0A0A] text-4xl font-black">REBOOTING...</h2>
+                        <h2 className="text-[#111317] text-4xl font-black">REBOOTING...</h2>
                     </motion.div>
                 )}
             </AnimatePresence>
 
-            <div className="w-full max-w-2xl bg-[#141414] border border-[#3d3d3d] rounded-2xl overflow-hidden shadow-2xl">
-                <div className="bg-[#1f1f1f] px-4 py-2 border-b border-[#3d3d3d] flex items-center justify-between">
+            <div className="w-full max-w-2xl bg-[#171A21] border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+                <div className="bg-[#111317] px-4 py-2 border-b border-white/10 flex items-center justify-between">
                     <div className="flex space-x-2">
                         <div className="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
                         <div className="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
@@ -74,7 +74,7 @@ const NotFound: React.FC = () => {
                                     <motion.span
                                         animate={{ opacity: [1, 0] }}
                                         transition={{ repeat: Infinity, duration: 0.8 }}
-                                        className="inline-block w-2 h-5 bg-[#D97767] ml-1 align-middle"
+                                        className="inline-block w-2 h-5 bg-[#93B4D4] ml-1 align-middle"
                                     />
                                 )}
                             </motion.div>
@@ -85,7 +85,7 @@ const NotFound: React.FC = () => {
                                 <motion.span
                                     animate={{ opacity: [1, 0] }}
                                     transition={{ repeat: Infinity, duration: 0.8 }}
-                                    className="inline-block w-2 h-5 bg-[#D97767] align-middle"
+                                    className="inline-block w-2 h-5 bg-[#93B4D4] align-middle"
                                 />
                             </div>
                         )}
@@ -99,7 +99,7 @@ const NotFound: React.FC = () => {
                         >
                             <button
                                 onClick={handleReboot}
-                                className="mt-8 px-8 py-3 bg-[#D97767] text-white rounded-lg font-bold hover:bg-[#BC5D4E] transition-all flex items-center space-x-2 active:scale-95 shadow-lg shadow-[#D97767]/20"
+                                className="mt-8 px-8 py-3 bg-[#F4F1EA] text-[#111317] rounded-lg font-bold hover:bg-white transition-all flex items-center space-x-2 active:scale-95"
                             >
                                 <span>REBOOT SYSTEM</span>
                             </button>

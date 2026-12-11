@@ -4,6 +4,7 @@ export interface Experience {
   company: string;
   department: string;
   period: string;
+  highlights?: string[];
 }
 
 export interface Education {
@@ -12,6 +13,18 @@ export interface Education {
   location: string;
   score: string;
   period: string;
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  details?: string;
+}
+
+export interface Award {
+  title: string;
+  date: string;
 }
 
 export interface Project {
@@ -76,10 +89,8 @@ export interface ResumeData {
     period: string;
     score: string;
   }[];
-  awards: {
-    title: string;
-    date: string;
-  }[];
+  awards: Award[];
+  certifications: Certification[];
 }
 
 export type MessageRole = 'user' | 'assistant';

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { motion, useSpring, useMotionValue } from 'framer-motion'
 
-export default function Magnetic({ children }: { children: React.ReactElement<any> }) {
+export default function Magnetic({ children, className = 'inline-block' }: { children: React.ReactElement<any>; className?: string }) {
     const ref = useRef<HTMLDivElement>(null);
     const [isHovered, setIsHovered] = useState(false);
 
@@ -39,10 +39,10 @@ export default function Magnetic({ children }: { children: React.ReactElement<an
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className="inline-block"
+            className={className}
         >
             {React.cloneElement(children, {
-                className: `${children.props.className || ''} ${isHovered ? 'shadow-[0_0_30px_rgba(217,119,103,0.3)]' : ''} transition-shadow duration-300`
+                className: `${children.props.className || ''} ${isHovered ? 'shadow-[0_0_24px_rgba(147,180,212,0.2)]' : ''} transition-shadow duration-300`
             })}
         </motion.div>
     )
